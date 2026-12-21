@@ -1,0 +1,30 @@
+ALTER TABLE `User`
+  MODIFY `role` ENUM('SUPER_ADMIN', 'OWNER', 'ADMIN', 'SALES', 'SURVEYOR', 'DESIGNER', 'PURCHASE', 'STORE', 'INSTALLER', 'PROJECT_MANAGER', 'ACCOUNTS', 'SERVICE', 'CUSTOMER', 'STAFF') NOT NULL DEFAULT 'STAFF';
+
+ALTER TABLE `RolePermission`
+  MODIFY `role` ENUM('SUPER_ADMIN', 'OWNER', 'ADMIN', 'SALES', 'SURVEYOR', 'DESIGNER', 'PURCHASE', 'STORE', 'INSTALLER', 'PROJECT_MANAGER', 'ACCOUNTS', 'SERVICE', 'CUSTOMER', 'STAFF') NOT NULL;
+
+ALTER TABLE `Tenant`
+  ADD COLUMN `isActive` BOOLEAN NOT NULL DEFAULT true;
+
+CREATE TABLE `PlatformSetting` (
+  `key` VARCHAR(191) NOT NULL,
+  `value` TEXT NOT NULL,
+  `updatedBy` VARCHAR(191) NULL,
+  `updatedAt` DATETIME(3) NOT NULL,
+  PRIMARY KEY (`key`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE `PlatformAuditLog` (
+  `id` VARCHAR(191) NOT NULL,
+  `actorUserId` VARCHAR(191) NOT NULL,
+  `action` VARCHAR(191) NOT NULL,
+  `targetType` VARCHAR(191) NOT NULL,
+  `targetId` VARCHAR(191) NULL,
+  `details` TEXT NULL,
+  `ipAddress` VARCHAR(191) NULL,
+  `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX `PlatformAuditLog_createdAt_idx`(`createdAt`),
+  INDEX `PlatformAuditLog_targetType_targetId_idx`(`targetType`, `targetId`),
+  PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

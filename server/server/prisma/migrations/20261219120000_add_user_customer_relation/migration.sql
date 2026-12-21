@@ -1,0 +1,7 @@
+ALTER TABLE `User`
+  ADD COLUMN `customerId` VARCHAR(191) NULL;
+
+ALTER TABLE `User`
+  ADD CONSTRAINT `User_customerId_fkey`
+  FOREIGN KEY (`customerId`) REFERENCES `Customer`(`id`)
+  ON DELETE SET NULL ON UPDATE CASCADE;

@@ -1,0 +1,34 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+server/storage/
+server/src/generated/prisma/
+**/generated/prisma/
+**/storage/
+/server/server/public/
+/output/
+/tmp/
+
+# Local agent/editor state
+**/.agents/
+**/.claude/
+**/.windsurf/
+**/.codex/
+**/skills-lock.json
+.vscode/*
+!.vscode/extensions.json
+
+# Old nested starter project inside the active Vite client
+/client/client/
+/client/server/
+
