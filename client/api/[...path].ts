@@ -1,6 +1,7 @@
+import app from "../../server/server/src/app.js";
 import type { Request, Response } from "express";
 
-export default async function handler(req: Request, res: Response): Promise<void> {
+export default function handler(req: Request, res: Response): void {
   if (!process.env.DATABASE_URL) {
     res.status(503).json({
       success: false,
@@ -10,16 +11,5 @@ export default async function handler(req: Request, res: Response): Promise<void
     return;
   }
 
-  try {
-    const { default: app } = await import("../../server/server/src/app.js");
-    app(req, res);
-  } catch (error) {
-    console.error("Failed to initialize the API application:", error);
-    if (!res.headersSent) {
-      res.status(500).json({
-        success: false,
-        message: "The API could not be initialized.",
-      });
-    }
-  }
+  app(req, res);
 }
